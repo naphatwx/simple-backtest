@@ -1,0 +1,2 @@
+backtesting>=0.6.5
+yfinance>=0.2.66
