@@ -22,8 +22,10 @@ python ma_crossover.py          # default ticker: AAPL
 python ma_crossover.py MSFT     # any Yahoo Finance symbol
 ```
 
-Prints performance stats (return, Sharpe ratio, max drawdown, number of trades)
-and opens an interactive chart showing entry/exit points.
+Prints performance stats to the console and generates a self-contained HTML
+report at `reports/<TICKER>_report.html`, then opens it in your browser. The
+report has headline metric cards, the full statistics table, the trade list,
+and an interactive price/equity chart — all embedded, so it works offline.
 
 ## Tune the strategy
 

@@ -10,6 +10,7 @@ __pycache__/
 
 # Backtest output
 *.html
+reports/
 
 # OS / editor
 .DS_Store

@@ -6,10 +6,15 @@ Run: python ma_crossover.py [TICKER]   (default: AAPL)
 """
 
 import sys
+import webbrowser
+from datetime import datetime
+from pathlib import Path
 
 import yfinance as yf
 from backtesting import Backtest, Strategy
 from backtesting.lib import crossover
+
+from report import generate_report
 
 
 def SMA(values, n):
@@ -45,12 +50,25 @@ def load_data(ticker, start="2020-01-01", end="2024-12-31"):
 
 def main():
     ticker = sys.argv[1] if len(sys.argv) > 1 else "AAPL"
-    data = load_data(ticker)
+    start, end = "2020-01-01", "2024-12-31"
+    data = load_data(ticker, start, end)
 
     bt = Backtest(data, MaCross, cash=10_000, commission=0.002, finalize_trades=True)
     stats = bt.run()
     print(stats)
-    bt.plot()  # opens an interactive chart in the browser
+
+    # Bokeh chart object, without opening or writing its own file.
+    fig = bt.plot(open_browser=False, results=stats)
+
+    out_dir = Path(__file__).parent / "reports"
+    out_dir.mkdir(exist_ok=True)
+    out_path = out_dir / f"{ticker}_report.html"
+    generate_report(
+        stats, fig, ticker, start, end,
+        datetime.now().strftime("%Y-%m-%d %H:%M"), out_path,
+    )
+    print(f"\nReport written to: {out_path}")
+    webbrowser.open(out_path.resolve().as_uri())
 
 
 if __name__ == "__main__":
